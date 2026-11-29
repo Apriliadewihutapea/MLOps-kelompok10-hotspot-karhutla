@@ -107,10 +107,10 @@ dvc.yaml · params.yaml · Dockerfile · docker-compose.yml · MODEL_CARD.md · 
 ## Pembagian tugas
 | Anggota | NIM | GitHub | Tanggung jawab |
 |---|---|---|---|
-| Tesalonika | | @tesaaalh | Data & DVC (K1), validasi |
-| Aprilia | | @aprhtp | Eksperimen MLflow, tuning, registry (K2–K3) |
-| Fiodora Alysa | | @fiodoraalysa20 | API FastAPI, Docker (K4) |
-| Nurul Izzah Istiqomah | | @NurulIzzahIstiqomah | CI/CD & testing (K5), monitoring & retraining (K6–K7) |
+|  | |  |  |
+|  | |  |  |
+|  | |  |  |
+|  | |  |  |
 
 ## Atribusi
 Kerangka kode disusun dengan bantuan AI assistant (Claude) dan telah ditinjau anggota kelompok.
