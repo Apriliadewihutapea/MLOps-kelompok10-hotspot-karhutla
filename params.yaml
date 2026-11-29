@@ -1,0 +1,75 @@
+# Konfigurasi pembangunan dataset hotspot karhutla Sumatera.
+# Semua angka di sini dibaca oleh src/data/*.py dan dilacak DVC (dvc.yaml -> params).
+
+region:
+  name: Sumatera
+  bbox: [95.0, -6.5, 106.5, 6.5]     # [barat, selatan, timur, utara] dalam derajat
+  grid_deg: 0.5                      # ukuran sel grid (≈55 km), cocok dengan resolusi NASA POWER (MERRA-2)
+  min_land_frac: 0.2                 # sel dipakai bila >= 20% luasnya daratan Sumatera
+  provinces:                         # 10 provinsi Pulau Sumatera + kepulauan sekitarnya
+    - Aceh
+    - Sumatera Utara
+    - Sumatera Barat
+    - Riau
+    - Jambi
+    - Sumatera Selatan
+    - Bengkulu
+    - Lampung
+    - Kepulauan Bangka Belitung
+    - Kepulauan Riau
+
+period:
+  start: "2015-01-01"                # hari pertama baris dataset
+  end: "2023-12-31"                  # hari terakhir baris dataset
+  warmup_days: 45                    # data mentah diambil 45 hari lebih awal untuk fitur lag/rolling
+
+firms:
+  sensor: MODIS                      # MODIS C6.1 (Terra+Aqua), konsisten sejak 2000
+  country: Indonesia
+  min_confidence: 30                 # buang deteksi confidence rendah (< 30)
+  vegetation_only: true              # pakai hanya type == 0 (presumed vegetation fire) bila kolom tersedia
+
+power:
+  parameters: [PRECTOTCORR, T2M, T2M_MAX, RH2M, WS2M, GWETTOP]
+  community: AG
+  sleep_seconds: 1.0                 # jeda antar-request agar sopan ke server
+
+features:
+  dry_day_mm: 1.0                    # hari kering = curah hujan < 1 mm
+
+split:                               # split berbasis waktu (tahun), tetap & deterministik
+  train_years: [2015, 2016, 2017, 2018, 2019]
+  val_years: [2020]
+  test_years: [2021]
+  new_data_years: [2022, 2023]       # "data bulan depan" untuk K6 (drift) & K7 (retraining)
+  random_state: 42                   # dipakai untuk negative sampling & seed model
+  train_neg_ratio: 3                 # opsional: maks. 3 negatif per 1 positif di train (0 = tanpa sampling)
+
+train:
+  tracking_uri: http://localhost:5000         # bisa ditimpa env MLFLOW_TRACKING_URI
+  experiment: hotspot-karhutla-sumatera
+  model_name: hotspot-karhutla
+  select_metric: val_pr_auc                  # pemilihan model terbaik (tidak bergantung ambang)
+  min_recall: 0.70                           # ambang keputusan dipilih di val: F1 maks. dengan recall >= ini
+  logreg_C: [0.1, 1.0, 10.0]
+  rf_configs:
+    - {n_estimators: 150, max_depth: 12, min_samples_leaf: 20}
+    - {n_estimators: 150, max_depth: 18, min_samples_leaf: 50}
+  optuna_trials: 15
+
+promotion:                                   # syarat model jadi @champion
+  min_test_f1: 0.50
+  min_test_recall: 0.70
+
+retrain:                                     # K7: v1 vs v2
+  extra_train_years: [2022]                  # v2 = train + 2022
+  eval_years: [2023]                         # dinilai di 2023 (belum pernah dilihat v1 maupun v2)
+  min_f1_gain: 0.02                          # v2 harus menaikkan F1 2023 >= 0,02
+  max_test_f1_drop: 0.02                     # dan F1 test 2021 tidak boleh turun > 0,02
+
+monitoring:                                  # K6: aturan pemicu retraining
+  key_features: [precip_30d, dry_streak, rh_mean_7d, hs_sum_7d]
+  psi_threshold: 0.2
+  drift_share_threshold: 0.3
+  f1_drop_threshold: 0.05
+  reference_sample: 50000

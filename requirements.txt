@@ -1,0 +1,12 @@
+# Python 3.12. Install: pip install -r requirements.txt
+-r requirements-serve.txt
+optuna==5.1.0
+evidently==0.7.23
+pandera==0.36.0
+shapely==2.2.0
+requests==2.34.2
+matplotlib==3.11.2
+dvc[gdrive]>=3.50
+pytest==9.2.0
+httpx==0.29.0
+ruff==0.17.6

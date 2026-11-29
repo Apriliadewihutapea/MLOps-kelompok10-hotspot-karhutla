@@ -1,0 +1,22 @@
+# kredensial
+.env
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+# data (dilacak DVC, bukan Git)
+/data/raw/*
+!/data/raw/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+# MLflow lokal & log API
+mlflow_data/
+mlruns/
+mlflow.db
+logs/*
+!logs/.gitkeep
+# laporan HTML besar (json/md tetap di-commit)
+reports/*.html
