@@ -1,12 +1,11 @@
-# Prediksi Kemunculan Hotspot Karhutla Sumatera — MLOps Kelompok 10
+# Prediksi Kemunculan Hotspot Karhutla Sumatera - MLOps Kelompok 10
 
 [![CI](https://github.com/OWNER/mlops-kelompok10-hotspot-karhutla/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/mlops-kelompok10-hotspot-karhutla/actions/workflows/ci.yml)
 [![Docker](https://github.com/OWNER/mlops-kelompok10-hotspot-karhutla/actions/workflows/docker.yml/badge.svg)](https://github.com/OWNER/mlops-kelompok10-hotspot-karhutla/actions/workflows/docker.yml)
 
 
 **Pengembangan Sistem Prediksi Kemunculan Hotspot Kebakaran Hutan dan Lahan di Pulau Sumatera Menggunakan
-Machine Learning dengan Implementasi MLOps dan Pemantauan Data Drift** 
-- Project Akhir MLOps, Sains Data ITERA.
+Machine Learning dengan Implementasi MLOps dan Pemantauan Data Drift** - Project Akhir MLOps, Sains Data ITERA.
 
 ## Masalah & dataset
 Model memprediksi apakah **besok** muncul ≥ 1 hotspot (MODIS, confidence ≥ 30) di setiap sel grid 0,5° daratan
