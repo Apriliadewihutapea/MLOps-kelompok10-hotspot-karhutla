@@ -1,0 +1,34 @@
+stages:
+  grid:
+    cmd: python -m src.data.grid
+    deps: [src/data/grid.py]
+    params: [region]
+    outs: [data/raw/boundary, data/processed/cells.csv]
+  download_firms:
+    cmd: python -m src.data.download_firms
+    deps: [src/data/download_firms.py]
+    params: [period, firms, region.bbox]
+    outs: [data/raw/firms: {persist: true}]
+  download_power:
+    cmd: python -m src.data.download_power
+    deps: [src/data/download_power.py, data/processed/cells.csv]
+    params: [period, power]
+    outs:
+      - data/raw/power: {persist: true}
+      - data/raw/power_daily.parquet
+  build:
+    cmd: python -m src.data.build_dataset
+    deps: [src/data/build_dataset.py, data/raw/firms, data/raw/power_daily.parquet, data/processed/cells.csv]
+    params: [period, firms, features, split]
+    outs:
+      - data/processed/dataset.parquet
+      - data/processed/train.parquet
+      - data/processed/val.parquet
+      - data/processed/test.parquet
+      - data/processed/new_data.parquet
+    metrics:
+      - data/processed/metadata.json: {cache: false}
+  validate:
+    cmd: python -m src.data.validate
+    deps: [src/data/validate.py, data/processed/train.parquet, data/processed/val.parquet,
+           data/processed/test.parquet, data/processed/new_data.parquet]
