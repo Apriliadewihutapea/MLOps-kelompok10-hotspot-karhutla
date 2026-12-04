@@ -25,11 +25,11 @@ Proyek Akhir **Machine Learning Operations (MLOps)** · Program Studi Sains Data
 ## 👥 Identitas Kelompok 10
 
 | No | Nama Lengkap | NIM | GitHub | Peran & Tanggung Jawab |
-|---|---|---|---|---|
-| 1 |  |  | `@username` |  |
-| 2 | Fiodora Alysa Juandi | 123450051 | `@username` | *Isi tanggung jawab* |
-| 3 | *Nama Anggota 3* | *NIM* | `@username` | *Isi tanggung jawab* |
-| 4 | *Nama Anggota 4* | *NIM* | `@username` | *Isi tanggung jawab* |
+|----|--------------|-----|--------|------------------------|
+| 1 | Tesalonika Hutajulu | 123450033 | [`@tesaaalh`](https://github.com/tesaaalh) | Data dan pipeline: grid, unduh FIRMS dan POWER, build dataset, validasi Pandera, DVC, `ci.yml`, tes dataset (`feat/data`) |
+| 2 | Aprilia | 123450040 | [`@aprhtp`](https://github.com/aprhtp) | Pemilik repo, pemodelan: baseline dan 3 model, Optuna, MLflow, registry `@champion`, evaluasi, tes model (`feat/model`) |
+| 3 | Fiodora Alysa Juandi | 123450051 | [`@fiodoraalysa20`](https://github.com/fiodoraalysa20) | API dan deployment: FastAPI, Dockerfile, Docker Compose, `send_batch.py`, `docker.yml`, tes API (`feat/api`) |
+| 4 | Nurul Izzah Istiqomah | 123450054 | [`@NurulIzzahIstiqomah`](https://github.com/NurulIzzahIstiqomah) | Monitoring dan retraining: laporan drift, retraining v1 vs v2, `MODEL_CARD.md`, tes monitoring (`feat/monitoring`) |
 
 ---
 
